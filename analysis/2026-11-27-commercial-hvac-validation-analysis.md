@@ -94,7 +94,9 @@ USD Proceeds(+2) = MAX(S_T, K_PUT) * FC_AMT + FV_PREM_PUT = MAX(1.1387, 1.1164) 
 # **Spec Retrospective** 
 Claude Sonnet 5.5 was used in the comparisons above (see full response below). The first thing that the LLM had an assumption on was to use the lab as defined by the workbook rather than used by the lab. This is because the lab used a simplified day of interest for the put premium whereas my model used a equation that factors in the interest over the days. This is not a mark on the spec but rather on the validation set used, so for the memo a different set of figures, possibly hand made, could be used to confirm the data so that it reflects the values correctly. If this is not possible, then spec v2 would have to change that algorithm and ensure that it matched the one like in the lab.
 
-It tries to remedy this problem by assuming that the spec uses the old values, since the forward is the same in the spec and the live data. This just happens to be true by convention of the quote, but the LLM flags this incorrectly as an error because of the parity gap that it creates. In a new spec, I would use givens that are completely unrelated to the situation so that it truly flags this given as an abnormal result of the bank rather than a spec error. 
+It tries to remedy this problem by assuming that the spec uses the old values, since the forward is the same in the spec and the live data. This just happens to be true by convention of the quote, but the LLM flags this incorrectly as an error because of the parity gap that it creates. In a new spec, I would use givens that are completely unrelated to the situation so that it truly flags this given as an abnormal result of the bank rather than a spec error. It does make a good recommendation to check with the bank to ensure that is the price before locking in. 
+
+Another caveat is that it tries to recommend me the current market data as of when I asked. These could be unreliable and adds to confusion in the response. Adding a line in the spec to specifically ignore data that is not listed in the spec would fix this. 
 
 
 # **Appendix A - Raw LLM response**
