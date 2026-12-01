@@ -14,7 +14,7 @@
 | FC_AMT    | 3400000 | Given         | -                          | Given by scenario      |
 | T_DAYS    | 273     | Given         | -                          | Given by scenario      | 
 
-# **LLM vs Workbook Comparison Table**
+# **Claude Sonnet 5.5 Fed Data vs Workbook Comparison Table**
 Spec and market data memo fed to a fresh LLM conversation. Results listed below
 |    S_T = -3%   |  No Hedge  | Forward Hedge |   MM Hedge | Put Option | Call Option |
 |----------------|------------|---------------|------------|------------|-------------|
@@ -92,10 +92,10 @@ USD Proceeds(+2) = MAX(S_T, K_PUT) * FC_AMT + FV_PREM_PUT = MAX(1.1387, 1.1164) 
 | S_0 = +2%   | 3871675  | 3997040       | 3842229  | 3792882    |
 
 # **Spec Retrospective** 
+Claude Sonnet 5.5 was used in the comparisons above (see full response below). The first thing that the LLM had an assumption on was to use the lab as defined by the workbook rather than used by the lab. This is because the lab used a simplified day of interest for the put premium whereas my model used a equation that factors in the interest over the days. This is not a mark on the spec but rather on the validation set used, so for the memo a different set of figures, possibly hand made, could be used to confirm the data so that it reflects the values correctly. If this is not possible, then spec v2 would have to change that algorithm and ensure that it matched the one like in the lab.
 
-Throughout the creation and revision of the specification and the model, the LLM had a few things that it constantly got wrong. For one, the premiums did not match the 5.1 validation. This was because there was varying information on the premiums and whether they should be calculated with the interest or at face value. This ultimately became a decision, which the former was chosen. Having this explicitly within the spec could help to reduce this confusion. Also, the callable model was changed constantly, going from first being included, then removed, then reincluded. This is because there was not a need for a payable version since the scenario specifically included a receivable, but it was later decided that it would be kept to showcase the what if model, also because the call rates were provided. Making this clear from the Stage 1 memo would have made this much clearer when creating the spec. In addition, choosing the right values for the spec we're confusing me as I did not have clear what I should put to be able to validate the table. I did not realize I could use the lab's numbers for validation at first. This caused the model to create a correct but contradicting workbook as the checks it set out to have came back incorrect even though it was just the data. This could be solved by better instruction regarding checking the inputs beforehand and making sure they compute correctly before creating anything. 
+It tries to remedy this problem by assuming that the spec uses the old values, since the forward is the same in the spec and the live data. This just happens to be true by convention of the quote, but the LLM flags this incorrectly as an error because of the parity gap that it creates. In a new spec, I would use givens that are completely unrelated to the situation so that it truly flags this given as an abnormal result of the bank rather than a spec error. 
 
-Finally, the validation was also giving me issues, as sometimes it created anywhere between 10-30 validation checks. Some were more in depth than others, some just scratched the surface and missed some important checks, such as whether values were missing, or if some of the sensitivity values calculated correctly. This is most likely a result that occurs because the spec is too vague and describes confirming over all values and equations, but not explicitly stating them. This ambiguity causes it to choose it's own validations. In a revised spec, I would specifically define all of the validations I need for each cell so that it can explicitly have a specific number of checks and their expected result. 
 
 # **Appendix A - Raw LLM response**
 
