@@ -96,7 +96,7 @@ Claude Sonnet 5.5 was used in the comparisons above (see full response below). T
 
 It tries to remedy this problem by assuming that the spec uses the old values, since the forward is the same in the spec and the live data. This just happens to be true by convention of the quote, but the LLM flags this incorrectly as an error because of the parity gap that it creates. In a new spec, I would use givens that are completely unrelated to the situation so that it truly flags this given as an abnormal result of the bank rather than a spec error. It does make a good recommendation to check with the bank to ensure that is the price before locking in. 
 
-Another caveat is that it tries to recommend me the current market data as of when I asked. These could be unreliable and adds to confusion in the response. Adding a line in the spec to specifically ignore data that is not listed in the spec would fix this. 
+Another caveat is that it tries to recommend me the current market data as of when I asked. These could be unreliable and adds to confusion in the response. Adding a line in the spec to specifically ignore data that is not listed in the spec would fix this. It also flags the rounding of the CIP within the memo to 1.13, which changed the outputting result by around $200. This would be something good to note in v2 of the spec and to establish correct rounding figures along with reasoning as to why that rounding was used. Overall, the spec had it's mission accomplished and the resulting numbers were correct when hand validated, but some of the errors may cause reproducibility bugs or be misleading, and a changed spec would clear up these ambiguities. 
 
 
 # **Appendix A - Raw LLM response**
