@@ -1,6 +1,9 @@
 **To: CFO**
+
 **From: Athena Chew**
+
 **Date: November 27, 2026**
+
 **Subject: Commercial HVAC Decision Memo**
 
 # Section A - Exposure Summary
