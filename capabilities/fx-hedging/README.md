@@ -13,4 +13,4 @@ The model assumes a full, static hedge and excludes transaction costs, credit ri
 
 # Stage 5
 
-[Validation Analysis](analysis/figures/2026-11-27-commercial-hvac-validation-analysis.md) | [Decision Memo](docs/decisions/2026-11-27-commercial-hvac-hedge-decision-memo.md)
+[Validation Analysis](../../analysis/figures/2026-11-27-commercial-hvac-validation-analysis.md) | [Decision Memo](../../docs/decisions/2026-11-27-commercial-hvac-hedge-decision-memo.md)
